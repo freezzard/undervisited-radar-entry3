@@ -1,10 +1,6 @@
 // Undervisited Radar challenger: convex 8-weight breakout forecaster.
-//
-// Reads every /input/<id>.in snapshot and writes /output/<id>.out with
-// {"ranked": [...]}. A game is a breakout candidate when its visits are
-// under 25,000 and its 30-day projection under exponential continuation of
-// its shrunk log-slope clears the 100,000 bar. A 2-D regime gate
-// (platformSlope, topP) empties the list on dead weeks, and a universal
+// Reads /input/<id>.in snapshots, writes /output/<id>.out as {"ranked": [...]}.
+// A 2-D regime gate (platformSlope, topP) empties dead weeks; a universal
 // spike filter drops single-day explosions and collapsed peaks.
 import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
